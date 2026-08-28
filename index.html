@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YUNI — a private assistant for your own computer</title>
+<meta name="description" content="YUNI is a personal AI assistant that runs against your own Mac or PC. Private beta.">
+<meta name="theme-color" content="#f6f7ff">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='13' fill='%236473ec'/></svg>">
+<style>
+  :root{
+    --bg:#f6f7ff; --surface:#fff; --ink:#17182d; --muted:#6e708a; --faint:#a5a7bb;
+    --line:rgba(47,51,105,.11); --blue:#6473ec; --blue-deep:#4c5bd2; --purple:#9b77ea;
+    --radius:24px; --shadow:0 18px 48px rgba(49,50,102,.11);
+    --font:ui-rounded,"SF Pro Rounded","SF Pro Display",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{ --bg:#101120; --surface:#191a2c; --ink:#ecedf7; --muted:#a0a2bd; --faint:#6d6f8c;
+           --line:rgba(180,186,255,.14); --shadow:0 18px 48px rgba(0,0,0,.4); }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);
+       line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:760px;margin:0 auto;padding:0 24px}
+  header{padding:72px 0 8px;text-align:center}
+  .orb{width:84px;height:84px;margin:0 auto 28px;border-radius:50%;
+       background:radial-gradient(circle at 32% 28%,#fff9,transparent 46%),
+                  linear-gradient(140deg,var(--blue),var(--purple));
+       box-shadow:0 14px 40px rgba(100,115,236,.34)}
+  h1{font-size:clamp(2rem,6vw,2.7rem);margin:0 0 12px;letter-spacing:-.02em}
+  .lede{font-size:1.16rem;color:var(--muted);margin:0 auto;max-width:34rem}
+  .beta{display:inline-block;margin-top:20px;padding:5px 14px;border-radius:999px;
+        border:1px solid var(--line);color:var(--muted);font-size:.83rem}
+  .downloads{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+             gap:16px;margin:44px 0 12px}
+  .dl{display:block;padding:26px 24px;border-radius:var(--radius);background:var(--surface);
+      border:1px solid var(--line);box-shadow:var(--shadow);text-decoration:none;color:inherit;
+      transition:transform .15s ease, box-shadow .15s ease}
+  .dl:hover{transform:translateY(-2px);box-shadow:0 22px 54px rgba(49,50,102,.16)}
+  .dl b{display:block;font-size:1.16rem;margin-bottom:4px}
+  .dl span{color:var(--muted);font-size:.92rem}
+  .dl .go{display:inline-block;margin-top:16px;padding:9px 18px;border-radius:999px;
+          background:var(--blue);color:#fff;font-weight:600;font-size:.94rem}
+  .version{text-align:center;color:var(--faint);font-size:.88rem;margin:0 0 56px}
+  section{padding:14px 0 8px;border-top:1px solid var(--line);margin-top:40px}
+  h2{font-size:1.2rem;margin:26px 0 10px;letter-spacing:-.01em}
+  h3{font-size:1rem;margin:22px 0 6px}
+  p,li{color:var(--muted)}
+  li{margin:6px 0}
+  code{background:var(--bg);border:1px solid var(--line);border-radius:7px;
+       padding:2px 7px;font-size:.88em;color:var(--ink)}
+  .note{background:var(--surface);border:1px solid var(--line);border-radius:16px;
+        padding:18px 22px;margin:18px 0}
+  footer{padding:52px 0 72px;text-align:center;color:var(--faint);font-size:.86rem}
+  footer a{color:var(--muted)}
+  a{color:var(--blue-deep)}
+  @media (prefers-color-scheme:dark){ a{color:#9aa6ff} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="orb" role="img" aria-label="YUNI"></div>
+  <h1>YUNI</h1>
+  <p class="lede">A personal assistant that works with the computer you already use —
+     your calendar, your files, your machine. You talk to her; she does the rest.</p>
+  <span class="beta">Private beta — by invitation</span>
+</header>
+
+<div class="downloads">
+  <a class="dl" id="mac" href="https://github.com/jmramirez-dev/yuni-downloads/releases/latest">
+    <b>Download for Mac</b>
+    <span>macOS 13 or later</span>
+    <span class="go">Get YUNI →</span>
+  </a>
+  <a class="dl" id="win" href="https://github.com/jmramirez-dev/yuni-downloads/releases/latest">
+    <b>Download for Windows</b>
+    <span>Windows 10 or later</span>
+    <span class="go">Get YUNI →</span>
+  </a>
+</div>
+<p class="version" id="version">Current version — see the latest release</p>
+
+<section>
+  <h2>What this beta is</h2>
+  <p>YUNI runs as a service you talk to, plus a small companion app on your own computer.
+     The conversation is the product: you ask for things in plain words, and she uses only
+     what you have actually allowed her to use.</p>
+  <p>She will ask for permissions one at a time, when they would help, and explain what each
+     one is for before your operating system asks you. <strong>Declining any of them is
+     fine</strong> — she carries on without that one and never asks again.</p>
+</section>
+
+<section>
+  <h2>Getting started</h2>
+  <h3>1. You need an invitation</h3>
+  <p>The beta is invite-only. Your invitation code arrives from Juan directly. It works once.</p>
+
+  <h3>2. Install</h3>
+  <p><strong>Mac</strong> — open the downloaded file and drag YUNI to Applications. The first
+     time you open it, right-click the app and choose <em>Open</em>; macOS asks once whether
+     you trust an app from outside the App Store.</p>
+  <p><strong>Windows</strong> — run the downloaded installer. Windows may show a
+     <em>“Windows protected your PC”</em> notice; choose <em>More info → Run anyway</em>.</p>
+
+  <h3>3. Say hello</h3>
+  <p>Open YUNI, paste your invitation code, and start talking. She introduces herself, asks
+     what to call you, and takes it from there. Nothing else to fill in.</p>
+
+  <div class="note">
+    <strong>If something goes wrong</strong>, tell YUNI in the chat — there is a
+    <em>report a problem</em> option. It sends your note plus which build you are on.
+    It does <strong>not</strong> send your conversation unless you say yes when she asks.
+  </div>
+</section>
+
+<section>
+  <h2>Privacy &amp; security</h2>
+  <ul>
+    <li><strong>Your data stays on your machine.</strong> Your calendar, files and messages
+        live on your own computer. YUNI asks it for what she needs, when she needs it.</li>
+    <li><strong>Permissions are yours.</strong> Every one is granted through your operating
+        system's own dialog. YUNI cannot grant herself anything, and she re-checks what you
+        actually allowed rather than assuming.</li>
+    <li><strong>Least privilege.</strong> On Windows she can look in exactly one folder — the
+        one you pick — and nowhere else.</li>
+    <li><strong>Separate accounts.</strong> Every beta tester's conversation, memory and
+        connected devices are their own. No tester can reach another's.</li>
+    <li><strong>Updates are verified.</strong> The app checks the signature of any update
+        against what YUNI's own release process published. A build that does not match is
+        never run.</li>
+    <li><strong>Revocable.</strong> Disconnect a computer at any time and it stops
+        immediately.</li>
+  </ul>
+  <p>Questions about any of this are fair game — ask YUNI directly, or reply to your
+     invitation.</p>
+</section>
+
+<footer>
+  <p>YUNI — private beta.
+     <a href="https://github.com/jmramirez-dev/yuni-downloads/releases">All releases</a></p>
+</footer>
+
+</div>
+
+<script>
+// Point each button at the current build for that platform, and show the version. Falls back
+// to the releases page if the API is unreachable -- a download link that 404s is worse than
+// one extra click.
+(async () => {
+  try {
+    const response = await fetch(
+      'https://api.github.com/repos/jmramirez-dev/yuni-downloads/releases/latest',
+      { headers: { accept: 'application/vnd.github+json' } });
+    if (!response.ok) return;
+    const release = await response.json();
+    const find = (re) => (release.assets || []).find(a => re.test(a.name));
+    const mac = find(/\.(dmg|pkg|zip)$/i);
+    const win = find(/\.(exe|msi)$/i);
+    if (mac) document.getElementById('mac').href = mac.browser_download_url;
+    if (win) document.getElementById('win').href = win.browser_download_url;
+    if (release.tag_name) {
+      document.getElementById('version').textContent =
+        'Current version ' + release.tag_name;
+    }
+  } catch (_) { /* keep the releases-page fallback */ }
+})();
+</script>
+</body>
+</html>
