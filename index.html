@@ -161,12 +161,18 @@ const MAC_INSTALLER = /^YUNI-\d+\.\d+\.\d+\.dmg$/i;
 const WIN_INSTALLER = /^YUNI-Setup-\d+\.\d+\.\d+\.(exe|msi)$/i;
 
 (async () => {
-  const setUnavailable = (id, label) => {
+  const setUnavailable = (id, label, note) => {
+    // A button with nothing behind it says so, rather than quietly serving the other
+    // platform's file. That substitution is exactly what broke this page before.
     const link = document.getElementById(id);
     if (!link) return;
     link.href = 'https://github.com/jmramirez-dev/yuni-downloads/releases';
     const go = link.querySelector('.go');
     if (go) go.textContent = label;
+    if (note) {
+      const span = link.querySelector('span');
+      if (span) span.textContent = note;
+    }
   };
   try {
     const response = await fetch(
@@ -180,9 +186,10 @@ const WIN_INSTALLER = /^YUNI-Setup-\d+\.\d+\.\d+\.(exe|msi)$/i;
     // Never leave a button pointing at the wrong platform's file. If this release has no
     // build for one of them, that button says so instead of quietly serving the other one.
     if (mac) { document.getElementById('mac').href = mac.browser_download_url; }
-    else { setUnavailable('mac', 'See all releases →'); }
+    else { setUnavailable('mac', 'Coming shortly →',
+                          'Being signed with Apple so it opens by double-clicking'); }
     if (win) { document.getElementById('win').href = win.browser_download_url; }
-    else { setUnavailable('win', 'See all releases →'); }
+    else { setUnavailable('win', 'See all releases →', 'Windows 10 or later'); }
     if (release.tag_name) {
       document.getElementById('version').textContent = 'Current version ' + release.tag_name;
     }
